@@ -34,6 +34,8 @@ ENV OPENSERP_APP_BROWSER_PATH=/headless-shell/headless-shell \
   OPENSERP_SERVER_HOST=0.0.0.0 \
   OPENSERP_SERVER_PORT=7000
 
+EXPOSE 7000
+
 USER chrome
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
@@ -41,3 +43,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
 
 # -s keeps reaping when another init is PID 1 (`docker run --init`, compose `init: true`).
 ENTRYPOINT ["/usr/bin/tini", "-s", "--", "openserp"]
+CMD ["serve", "-l"]
